@@ -116,7 +116,10 @@ class Window:
             self.row += 1
 
     def horizontal_scroll(self, cursor, left_margin=5, right_margin=2):
-        page_n_cols = self.n_cols - left_margin - right_margin
+        # Leave at least one column for text when margins would fill the window.
+        right_margin = min(right_margin, max(0, self.n_cols - 2))
+        left_margin = min(left_margin, max(0, self.n_cols - right_margin - 1))
+        page_n_cols = max(1, self.n_cols - left_margin - right_margin)
         n_pages = max((cursor.col - left_margin) // page_n_cols, 0)
         self.col = n_pages * page_n_cols
 
